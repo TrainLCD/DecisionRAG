@@ -50,6 +50,8 @@ npx wrangler queues create trainlcd-rag-sync
 npx wrangler queues create trainlcd-rag-sync-dlq
 ```
 
+初回デプロイの前に、同じ Cloudflare アカウントに Tail の送信先 `trainlcd-worker-alerts` が存在することを確認する。新規アカウントでは、先に [Functions の監視 Worker セットアップ手順](https://github.com/TrainLCD/Functions/blob/dev/alerts/README.md) に従って監視 Worker とその Secrets を設定する。
+
 作成されたD1 IDを `wrangler.jsonc` の `database_id` に設定する。ゼロのIDは例示用であり、実環境にはそのままデプロイしない。
 
 ```sh
