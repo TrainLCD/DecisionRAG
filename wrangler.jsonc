@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "trainlcd-decision-rag",
+  "tail_consumers": [{ "service": "trainlcd-worker-alerts" }],
   "main": "src/index.ts",
   "build": { "command": "npm run build:rust" },
   "assets": { "directory": "./public" },
